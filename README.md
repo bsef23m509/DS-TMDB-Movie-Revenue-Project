@@ -1,12 +1,27 @@
-﻿# TMDB movie revenue project
+# TMDB movie revenue project
 
 M. Adil Nadeem (bsef23m509), M. Sheheryar (bsef23m528), Ahmad Bilal (bsef23m540), and Waleed Daud (bsef23m544).
 
-From PowerShell in this directory, enter the TMDB API Read Access Token as `TMDB_ACCESS_TOKEN` or the API key as `TMDB_API_KEY` in `.env`. Either credential works. Keep this file local.
+## Open the submission
+
+Start with `TMDB_Movie_Revenue_Presentation.pptx` for the group presentation and its speaker notes. Read `results/report.md` for the report, or open `movie_revenue.ipynb` to inspect the saved plots, explanations and outputs. The submission uses the December 6, 2026 snapshot.
+
+## Reproduce the analysis from the included data
+
+Extract the entire ZIP before running the project. From PowerShell in the extracted project directory, create the environment, install the dependencies, and execute the notebook using the saved dataset.
 
 ```powershell
+py -3.12 -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe run_project.py
+.\venv\Scripts\python.exe -c "from run_project import execute; execute()"
+```
+
+## Collect from TMDB
+
+To run the collection step too, create a local `.env` file in the project directory and set either `TMDB_ACCESS_TOKEN` or `TMDB_API_KEY` to your own TMDB credential. Run the following command to use the submission cutoff and cached raw responses.
+
+```powershell
+.\venv\Scripts\python.exe run_project.py --as-of 2026-12-06
 ```
 
 The default collects up to 100 released movies per year from 2016 through 2026, capped at the collection date. Cached responses in `data/raw` allow interrupted downloads to resume. For a smaller first run, use `run_project.py --per-year 15`. Rerunning with the default expands the sample and replaces the derived outputs. To reproduce the same collection cutoff, pass `--as-of YYYY-MM-DD` and retain the raw cache.
