@@ -1,6 +1,6 @@
 # TMDB movie revenue project
 
-M. Adil Nadeem (bsef23m509), M. Sheheryar (bsef23m528), Ahmad Bilal (bsef23m540), and Waleed Daud (bsef23m544).
+M. Adil Nadeem (bsef23m509), [M. Sheheryar](https://github.com/SheheryarB) (bsef23m528), [Ahmad Bilal](https://github.com/ahbilal220) (bsef23m540), and [Waleed Daud](https://github.com/waleeddaud) (bsef23m544).
 
 How well can we predict a movie’s reported revenue using information available at release? For our Data Science semester project, we collected 1,100 movies from The Movie Database (TMDB) and compared three regression models. We assumed the production team knew the budget at release and excluded audience votes and popularity from the model inputs.
 
